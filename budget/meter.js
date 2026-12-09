@@ -5,6 +5,8 @@ function limitValue(value, name, max) {
   return value;
 }
 
+export const MAX_BODY_BYTES = 16777216;
+
 export class ByteMeter {
   #limit;
   #lanes;
@@ -24,10 +26,20 @@ export class ByteMeter {
     this.#lanes = count;
   }
 
+  #commitment(row) {
+    // Before trusted headers the catalog estimate is the reserved seat and bytes
+    // already read may already have grown past it. Once a same-edition Content-Length
+    // is trusted it replaces the estimate: a smaller declared length frees the
+    // confirmed surplus immediately, while a larger one commits the real size.
+    return row.declared === null
+      ? Math.max(row.estimate, row.read)
+      : Math.max(row.declared, row.read);
+  }
+
   snapshot() {
     let reserved = 0;
     for (const row of this.#open.values()) {
-      reserved += Math.max(row.estimate, row.read);
+      reserved += this.#commitment(row);
     }
     const balance = this.#limit - reserved - this.#paid;
     return {
@@ -65,6 +77,7 @@ export class ByteMeter {
       key,
       estimate,
       read: 0,
+      declared: null,
     });
     return { ...decision, ticket };
   }
@@ -74,12 +87,76 @@ export class ByteMeter {
     if (!row) {
       return false;
     }
-    limitValue(cumulative, 'body bytes', 16777216);
+    limitValue(cumulative, 'body bytes', MAX_BODY_BYTES);
     if (cumulative < row.read) {
       throw new RangeError('Body byte count moved backwards');
     }
     row.read = cumulative;
     return true;
+  }
+
+  /**
+   * Reconcile an open ticket with a trusted same-edition Content-Length.
+   * The reservation is re-committed at once, so surplus from a smaller
+   * declared length becomes available to later stations before this flight
+   * finishes. Returns whether the declared length is payable under the current
+   * page allowance (including every other open ticket and already paid bytes).
+   */
+  acknowledge(ticket, length) {
+    const row = this.#open.get(ticket);
+    if (!row) {
+      return null;
+    }
+    limitValue(length, 'declared length', MAX_BODY_BYTES);
+    const before = this.#commitment(row);
+    row.declared = length;
+    const commitment = this.#commitment(row);
+    const state = this.snapshot();
+    return {
+      ticket,
+      key: row.key,
+      estimate: row.estimate,
+      read: row.read,
+      declared: length,
+      commitment,
+      released: Math.max(0, before - commitment),
+      grown: Math.max(0, commitment - before),
+      payable: state.overage === 0,
+      available: state.available,
+      reserved: state.reserved,
+      overage: state.overage,
+    };
+  }
+
+  /**
+   * Record cumulative received bytes and enforce the payable allowance.
+   * With no trusted length the catalog estimate stays the reserved seat;
+   * extra fragments that would make the commitment exceed the allowance are
+   * reported as unaffordable so the reader can stop before accumulating more.
+   */
+  accept(ticket, cumulative) {
+    const row = this.#open.get(ticket);
+    if (!row) {
+      return { accepted: false, reason: 'ticket', read: 0, available: 0, overage: 0 };
+    }
+    limitValue(cumulative, 'body bytes', MAX_BODY_BYTES);
+    if (cumulative < row.read) {
+      throw new RangeError('Body byte count moved backwards');
+    }
+    row.read = cumulative;
+    const state = this.snapshot();
+    return {
+      accepted: state.overage === 0,
+      reason: state.overage === 0 ? null : 'allowance',
+      read: cumulative,
+      available: state.available,
+      overage: state.overage,
+    };
+  }
+
+  declared(ticket) {
+    const row = this.#open.get(ticket);
+    return row ? row.declared : null;
   }
 
   finish(ticket) {

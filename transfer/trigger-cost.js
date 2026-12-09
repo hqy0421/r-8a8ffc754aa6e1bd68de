@@ -3,7 +3,13 @@ function triggerGroup(trigger) {
     return 'unknown';
   }
   if (trigger.kind !== 'dwell') {
-    return trigger.kind === 'study' ? 'study' : 'manual';
+    if (trigger.kind === 'study') {
+      return 'study';
+    }
+    if (trigger.kind === 'round') {
+      return 'round';
+    }
+    return 'manual';
   }
   const pointer = trigger.sources.includes('pointer');
   const focus = trigger.sources.includes('focus');

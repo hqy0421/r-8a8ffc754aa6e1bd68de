@@ -4,6 +4,7 @@ import { DwellIntent } from '../intent/dwell.js';
 import { ByteMeter } from '../budget/meter.js';
 import { BriefShelf } from '../budget/shelf.js';
 import { Departures } from '../navigation/departures.js';
+import { PrefetchRound } from '../navigation/round.js';
 import { NavigationDesk } from '../navigation/open.js';
 import { PassageSamples } from '../navigation/comparison.js';
 import { PairedStudy } from '../navigation/study.js';
@@ -56,6 +57,14 @@ export class Experiment {
       conditions: this.conditions,
       transport,
       emit: this.emit,
+    });
+    this.round = new PrefetchRound({
+      meter: this.meter,
+      shelf: this.shelf,
+      conditions: this.conditions,
+      transport,
+      emit: this.emit,
+      now: this.now,
     });
     this.desk = new NavigationDesk({
       shelf: this.shelf,
@@ -130,8 +139,32 @@ export class Experiment {
     return removed;
   }
 
+  inspect(selection) {
+    const decision = this.departures.inspect(selection);
+    if (decision.allowed && this.round.isActive(selection.key)) {
+      return { ...decision, allowed: false, reason: 'in-flight' };
+    }
+    return decision;
+  }
+
+  async runRound(selections) {
+    if (this.#closed) {
+      throw new Error('实验已结束');
+    }
+    if (this.study.busy) {
+      throw new Error('冷热对照测量进行中');
+    }
+    if (this.round.running) {
+      throw new Error('整趟预取正在进行');
+    }
+    return this.round.run(selections, { kind: 'round', at: this.now() });
+  }
+
   stop(key) {
-    return !this.study.busy && this.departures.stop(key);
+    if (this.study.busy) {
+      return false;
+    }
+    return this.departures.stop(key) || this.round.stop(key);
   }
 
   async refreshOrigin() {
@@ -176,6 +209,7 @@ export class Experiment {
     const passages = this.passages.snapshot();
     const activity = this.activity.snapshot();
     const ownership = warmOwnership(requests, shelf, passages, meter);
+    const round = this.round.snapshot();
     this.#hadEntries = shelf.entries.length > 0;
     return {
       run: this.run,
@@ -184,7 +218,11 @@ export class Experiment {
       conditions: this.conditions.snapshot(),
       intent: this.dwell.snapshot(),
       activity,
-      active: this.departures.snapshot(),
+      active: [
+        ...this.departures.snapshot(),
+        ...round.active.map(row => ({ ...row, round: true })),
+      ],
+      round,
       shelf,
       meter,
       requests,
@@ -208,6 +246,7 @@ export class Experiment {
     this.#closed = true;
     this.dwell.cancel('page-close');
     this.desk.cancel('page-close');
+    this.round.cancel();
     for (const row of this.departures.snapshot()) {
       this.departures.stop(row.key);
     }

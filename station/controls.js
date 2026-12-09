@@ -56,8 +56,26 @@ export function bindControls({ model, cards, refresh, status }) {
     }
     refresh();
   });
+  const roundButton = mount('round');
+  roundButton.addEventListener('click', async () => {
+    if (model.study.busy || model.round.running) {
+      return;
+    }
+    const selections = cards.allSelections();
+    model.dwell.cancel('round-start');
+    status('开始整趟预取：按目录顺序处理 ' + selections.length + ' 个当前版站');
+    try {
+      const summary = await model.runRound(selections);
+      status('整趟完成：' + summary.ready + ' 站可打开，跳过 ' + summary.skipped +
+        '，中止 ' + summary.stopped + '，未交付 ' + summary.lost +
+        (summary.retainedBytes ? '；保留正文 ' + summary.retainedBytes + ' B' : ''));
+    } catch (error) {
+      status('整趟预取失败：' + error.message);
+    }
+    refresh();
+  });
   return busy => {
-    for (const control of [profile, edition, dwell, allowance, lanes, background, pair]) {
+    for (const control of [profile, edition, dwell, allowance, lanes, background, pair, roundButton]) {
       control.disabled = busy;
     }
   };

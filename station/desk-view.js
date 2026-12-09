@@ -27,16 +27,36 @@ export function renderInventory(state, discard, stop) {
     ms(Math.max(0, row.expires - state.now)),
     button('移出', () => discard(row.key)),
   ]);
-  const tables = [
-    element('h3', '可复用简报'),
-    table(['站 / 版', '正文', '消费次数', '剩余保留期', '管理'], entries, '保留库为空'),
-  ];
+  const tables = [];
+  const round = state.round;
+  if (round && round.total) {
+    const heading = element('h3', '整趟预取 · ' + (round.running
+      ? '进行中 ' + round.settled + ' / ' + round.total
+      : '已结束 ' + round.settled + ' / ' + round.total));
+    tables.push(heading);
+    if (round.outcomes.length) {
+      tables.push(table(
+        ['站 / 版', '结果', '正文', '原因'],
+        round.outcomes.map(row => [
+          row.key,
+          roundStatusNames[row.status] ?? row.status,
+          row.status === 'ready' ? bytes(row.bytes) : '—',
+          row.reason ? reasonText(row.reason) : '—',
+        ]),
+        '',
+      ));
+    }
+  }
+  tables.push(element('h3', '可复用简报'));
+  tables.push(table(['站 / 版', '正文', '消费次数', '剩余保留期', '管理'], entries, '保留库为空'));
   if (state.active.length) {
     tables.push(element('h3', '在途预取'));
     tables.push(table(['站 / 版', '链路', '占用估算', '操作'], state.active.map(row => [
       row.key,
       row.profile,
-      bytes(row.estimate),
+      row.declared !== null && row.declared !== undefined
+        ? bytes(row.declared) + '（目录估值 ' + bytes(row.estimate) + '）'
+        : bytes(row.estimate),
       button('中止', () => stop(row.key)),
     ]), ''));
   }
@@ -94,8 +114,16 @@ const triggerNames = {
   focus: '键盘焦点',
   combined: '指针与焦点',
   study: '冷热对照',
+  round: '整趟预取',
   manual: '直接发车',
   unknown: '来源已离开记录',
+};
+
+const roundStatusNames = {
+  ready: '已入保留库',
+  skipped: '已跳过',
+  stopped: '已中止',
+  lost: '未交付',
 };
 
 export function renderTriggerCosts(breakdown) {

@@ -100,8 +100,9 @@ async function initialise() {
     renderTriggerCosts(state.breakdown);
     renderActivity(state.activity);
     traffic.update(state);
-    updateControls(state.study.busy);
-    cards.update(selection => model.departures.inspect(selection), state.study.busy);
+    const busy = state.study.busy || Boolean(state.round?.running);
+    updateControls(busy);
+    cards.update(selection => model.inspect(selection), busy);
   };
   model.attach();
   render(model.snapshot());

@@ -41,20 +41,74 @@ export class Departures {
       return reservation;
     }
     let flight;
-    try {
-      flight = this.#transport.start(selection, 'warm', decision.profile, bytes => {
-        this.#meter.progress(reservation.ticket, bytes);
-        this.#emit('warm-progress', {
-          key: selection.key,
-          bytes,
-          ticket: reservation.ticket,
-        });
+    let stopReason = null;
+    const progress = bytes => {
+      const verdict = this.#meter.accept(reservation.ticket, bytes);
+      this.#emit('warm-progress', {
+        key: selection.key,
+        bytes,
+        ticket: reservation.ticket,
       });
+      if (!verdict.accepted) {
+        stopReason = 'allowance';
+        flight?.cancel();
+        throw new Error('正文额外片段超出可付额度，已停止接收');
+      }
+      return true;
+    };
+    const onHeaders = ({ declared }) => {
+      const row = this.#active.get(selection.key);
+      if (declared === null) {
+        this.#emit('warm-length', {
+          key: selection.key,
+          ticket: reservation.ticket,
+          trusted: false,
+          estimate: selection.bytes,
+        });
+        return { stop: false };
+      }
+      const verdict = this.#meter.acknowledge(reservation.ticket, declared);
+      if (row) {
+        row.declared = declared;
+      }
+      this.#emit('warm-length', {
+        key: selection.key,
+        ticket: reservation.ticket,
+        trusted: true,
+        declared,
+        estimate: selection.bytes,
+        released: verdict.released,
+        grown: verdict.grown,
+        payable: verdict.payable,
+        available: verdict.available,
+      });
+      if (!verdict.payable) {
+        stopReason = 'allowance';
+        this.#emit('warm-overflow', {
+          key: selection.key,
+          ticket: reservation.ticket,
+          phase: 'headers',
+          declared,
+          reason: 'allowance',
+          overage: verdict.overage,
+        });
+        return {
+          stop: true,
+          reason: 'allowance',
+          message: '同版可信正文长度 ' + declared + ' B 超出可付额度，已停止读取',
+        };
+      }
+      return { stop: false };
+    };
+    try {
+      flight = this.#transport.start(selection, 'warm', decision.profile, progress, { onHeaders });
       this.#active.set(selection.key, {
         flight,
         ticket: reservation.ticket,
         profile: decision.profile,
         estimate: selection.bytes,
+        declared: null,
+        stopReason: null,
       });
       this.#emit('warm-start', {
         key: selection.key,
@@ -74,9 +128,9 @@ export class Departures {
       this.#emit('warm-lost', {
         key: selection.key,
         receipt: flight?.id,
-        reason: error.message,
+        reason: stopReason || error.message,
       });
-      return { allowed: true, ready: false, reason: error.message };
+      return { allowed: true, ready: false, reason: stopReason || error.message };
     } finally {
       this.#active.delete(selection.key);
       const settlement = this.#meter.finish(reservation.ticket);
@@ -101,6 +155,7 @@ export class Departures {
       profile: row.profile,
       receipt: row.flight.id,
       estimate: row.estimate,
+      declared: row.declared ?? null,
     }));
   }
 }

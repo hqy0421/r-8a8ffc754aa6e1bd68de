@@ -1,0 +1,1909 @@
+{
+  "assertions": [
+    "short-pointer-intents",
+    "simulated-background",
+    "cold-warm-reuse",
+    "network-change-does-not-retime-flight",
+    "partial-abort-cost",
+    "edition-isolation",
+    "paired-study"
+  ],
+  "browser": "Chrome/156.0.8078.129",
+  "os": "linux",
+  "network": [
+    {
+      "id": "0e583085-21f5-4107-9a0e-2e24020920db.1",
+      "path": "/api/brief/quay/day",
+      "purpose": "open",
+      "priority": "High",
+      "start": 335651.123397,
+      "http": 200,
+      "fromDiskCache": false,
+      "cancelled": true,
+      "error": "net::ERR_ABORTED",
+      "end": 335651.291686
+    },
+    {
+      "id": "0e583085-21f5-4107-9a0e-2e24020920db.2",
+      "path": "/api/brief/quay/day",
+      "purpose": "warm",
+      "priority": "Low",
+      "start": 335651.625375,
+      "http": 200,
+      "fromDiskCache": false,
+      "cancelled": true,
+      "error": "net::ERR_ABORTED",
+      "end": 335651.792859
+    },
+    {
+      "id": "0e583085-21f5-4107-9a0e-2e24020920db.3",
+      "path": "/api/brief/ridge/day",
+      "purpose": "warm",
+      "priority": "Low",
+      "start": 335652.224522,
+      "http": 200,
+      "fromDiskCache": false,
+      "cancelled": true,
+      "error": "net::ERR_ABORTED",
+      "end": 335652.534124
+    },
+    {
+      "id": "0e583085-21f5-4107-9a0e-2e24020920db.4",
+      "path": "/api/brief/quay/night",
+      "purpose": "open",
+      "priority": "High",
+      "start": 335652.560587,
+      "http": 200,
+      "fromDiskCache": false,
+      "cancelled": true,
+      "error": "net::ERR_ABORTED",
+      "end": 335652.582485
+    },
+    {
+      "id": "0e583085-21f5-4107-9a0e-2e24020920db.5",
+      "path": "/api/brief/quay/night",
+      "purpose": "open",
+      "priority": "High",
+      "start": 335652.625175,
+      "http": 200,
+      "fromDiskCache": false,
+      "encoded": 4032,
+      "end": 335652.644224
+    },
+    {
+      "id": "0e583085-21f5-4107-9a0e-2e24020920db.6",
+      "path": "/api/brief/quay/night",
+      "purpose": "warm",
+      "priority": "Low",
+      "start": 335652.65926,
+      "http": 200,
+      "fromDiskCache": false,
+      "encoded": 4032,
+      "end": 335652.675122
+    }
+  ],
+  "capture": {
+    "schemaVersion": 1,
+    "savedAt": "2026-12-09T03:33:21.881Z",
+    "browser": {
+      "agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+      "language": "en-US",
+      "viewport": {
+        "width": 1185,
+        "height": 857,
+        "pixelRatio": 1
+      },
+      "history": 2,
+      "timeOrigin": 1796787198434.2,
+      "navigationType": "navigate"
+    },
+    "identity": {
+      "run": "0e583085-21f5-4107-9a0e-2e24020920db",
+      "release": {
+        "id": "e52dc0941f0c0bee",
+        "files": 30,
+        "bytes": 111035
+      },
+      "pageTime": 3447.100000023842
+    },
+    "settings": {
+      "conditions": {
+        "profile": "local",
+        "hidden": false,
+        "manualBackground": false,
+        "online": true,
+        "allowsWarm": true,
+        "reason": null,
+        "changes": 6
+      },
+      "intent": null,
+      "configuredBytes": 32768,
+      "configuredLanes": 2
+    },
+    "results": {
+      "study": {
+        "busy": false,
+        "current": {
+          "number": 1,
+          "key": "quay/night",
+          "profile": "local",
+          "conditionEpoch": 6,
+          "start": 3326.399999976158,
+          "stage": "complete",
+          "detail": "已取得同站同版同条件的一组样本",
+          "removedPrior": false,
+          "cold": {
+            "token": 4,
+            "key": "quay/night",
+            "revision": "service-1.2.night",
+            "bytes": 3697,
+            "mode": "cold",
+            "profile": "local",
+            "receipt": "0e583085-21f5-4107-9a0e-2e24020920db.5",
+            "ageMs": null,
+            "start": 3326.800000011921,
+            "commit": 3351.899999976158,
+            "finish": 3361,
+            "waitMs": 25.099999964237213,
+            "renderMs": 9.100000023841858,
+            "visibleMs": 34.19999998807907
+          },
+          "warmReceipt": "0e583085-21f5-4107-9a0e-2e24020920db.6",
+          "reuse": {
+            "token": 5,
+            "key": "quay/night",
+            "revision": "service-1.2.night",
+            "bytes": 3697,
+            "mode": "reuse",
+            "profile": "local",
+            "receipt": "0e583085-21f5-4107-9a0e-2e24020920db.6",
+            "ageMs": 0,
+            "start": 3392.699999988079,
+            "commit": 3393.5,
+            "finish": 3411.5,
+            "waitMs": 0.800000011920929,
+            "renderMs": 18,
+            "visibleMs": 18.80000001192093
+          },
+          "gainMs": 15.399999976158142,
+          "end": 3411.600000023842,
+          "changed": 3411.600000023842
+        },
+        "history": [
+          {
+            "number": 1,
+            "key": "quay/night",
+            "profile": "local",
+            "conditionEpoch": 6,
+            "start": 3326.399999976158,
+            "stage": "complete",
+            "detail": "已取得同站同版同条件的一组样本",
+            "removedPrior": false,
+            "cold": {
+              "token": 4,
+              "key": "quay/night",
+              "revision": "service-1.2.night",
+              "bytes": 3697,
+              "mode": "cold",
+              "profile": "local",
+              "receipt": "0e583085-21f5-4107-9a0e-2e24020920db.5",
+              "ageMs": null,
+              "start": 3326.800000011921,
+              "commit": 3351.899999976158,
+              "finish": 3361,
+              "waitMs": 25.099999964237213,
+              "renderMs": 9.100000023841858,
+              "visibleMs": 34.19999998807907
+            },
+            "warmReceipt": "0e583085-21f5-4107-9a0e-2e24020920db.6",
+            "reuse": {
+              "token": 5,
+              "key": "quay/night",
+              "revision": "service-1.2.night",
+              "bytes": 3697,
+              "mode": "reuse",
+              "profile": "local",
+              "receipt": "0e583085-21f5-4107-9a0e-2e24020920db.6",
+              "ageMs": 0,
+              "start": 3392.699999988079,
+              "commit": 3393.5,
+              "finish": 3411.5,
+              "waitMs": 0.800000011920929,
+              "renderMs": 18,
+              "visibleMs": 18.80000001192093
+            },
+            "gainMs": 15.399999976158142,
+            "end": 3411.600000023842,
+            "changed": 3411.600000023842
+          }
+        ]
+      },
+      "round": {
+        "running": false,
+        "total": 0,
+        "settled": 0,
+        "outcomes": [],
+        "active": []
+      },
+      "navigation": {
+        "committed": {
+          "token": 5,
+          "key": "quay/night",
+          "revision": "service-1.2.night",
+          "bytes": 3697,
+          "mode": "reuse",
+          "profile": "local",
+          "receipt": "0e583085-21f5-4107-9a0e-2e24020920db.6",
+          "ageMs": 0,
+          "start": 3392.699999988079,
+          "commit": 3393.5
+        },
+        "pending": null
+      },
+      "passages": {
+        "dropped": 0,
+        "rows": [
+          {
+            "token": 1,
+            "key": "quay/day",
+            "revision": "service-1.2.day",
+            "bytes": 3135,
+            "mode": "cold",
+            "profile": "feeder",
+            "receipt": "0e583085-21f5-4107-9a0e-2e24020920db.1",
+            "ageMs": null,
+            "start": 1824.5,
+            "commit": 1997.800000011921,
+            "finish": 2018.199999988079,
+            "waitMs": 173.30000001192093,
+            "renderMs": 20.399999976158142,
+            "visibleMs": 193.69999998807907
+          },
+          {
+            "token": 2,
+            "key": "quay/day",
+            "revision": "service-1.2.day",
+            "bytes": 3135,
+            "mode": "reuse",
+            "profile": "feeder",
+            "receipt": "0e583085-21f5-4107-9a0e-2e24020920db.2",
+            "ageMs": 41.80000001192093,
+            "start": 2537.699999988079,
+            "commit": 2538.5,
+            "finish": 2561.100000023842,
+            "waitMs": 0.800000011920929,
+            "renderMs": 22.600000023841858,
+            "visibleMs": 23.400000035762787
+          },
+          {
+            "token": 3,
+            "key": "quay/night",
+            "revision": "service-1.2.night",
+            "bytes": 3697,
+            "mode": "cold",
+            "profile": "local",
+            "receipt": "0e583085-21f5-4107-9a0e-2e24020920db.4",
+            "ageMs": null,
+            "start": 3262.699999988079,
+            "commit": 3286.899999976158,
+            "finish": 3309.899999976158,
+            "waitMs": 24.19999998807907,
+            "renderMs": 23,
+            "visibleMs": 47.19999998807907
+          },
+          {
+            "token": 4,
+            "key": "quay/night",
+            "revision": "service-1.2.night",
+            "bytes": 3697,
+            "mode": "cold",
+            "profile": "local",
+            "receipt": "0e583085-21f5-4107-9a0e-2e24020920db.5",
+            "ageMs": null,
+            "start": 3326.800000011921,
+            "commit": 3351.899999976158,
+            "finish": 3361,
+            "waitMs": 25.099999964237213,
+            "renderMs": 9.100000023841858,
+            "visibleMs": 34.19999998807907
+          },
+          {
+            "token": 5,
+            "key": "quay/night",
+            "revision": "service-1.2.night",
+            "bytes": 3697,
+            "mode": "reuse",
+            "profile": "local",
+            "receipt": "0e583085-21f5-4107-9a0e-2e24020920db.6",
+            "ageMs": 0,
+            "start": 3392.699999988079,
+            "commit": 3393.5,
+            "finish": 3411.5,
+            "waitMs": 0.800000011920929,
+            "renderMs": 18,
+            "visibleMs": 18.80000001192093
+          }
+        ],
+        "comparisons": [
+          {
+            "key": "quay/day",
+            "profile": "feeder",
+            "revision": "service-1.2.day",
+            "coldCount": 1,
+            "reuseCount": 1,
+            "coldMs": 193.69999998807907,
+            "reusedMs": 23.400000035762787,
+            "gainMs": 170.29999995231628,
+            "avoidedBody": 3135,
+            "distinctWarmReceipts": 1
+          },
+          {
+            "key": "quay/night",
+            "profile": "local",
+            "revision": "service-1.2.night",
+            "coldCount": 2,
+            "reuseCount": 1,
+            "coldMs": 40.69999998807907,
+            "reusedMs": 18.80000001192093,
+            "gainMs": 21.899999976158142,
+            "avoidedBody": 3697,
+            "distinctWarmReceipts": 1
+          }
+        ]
+      },
+      "shelf": {
+        "capacity": 5,
+        "evicted": 0,
+        "expired": 0,
+        "bytes": 6832,
+        "entries": [
+          {
+            "key": "quay/day",
+            "revision": "service-1.2.day",
+            "bytes": 3135,
+            "receipt": "0e583085-21f5-4107-9a0e-2e24020920db.2",
+            "uses": 1,
+            "stored": 2496,
+            "expires": 32496,
+            "lastUsed": 2537.800000011921
+          },
+          {
+            "key": "quay/night",
+            "revision": "service-1.2.night",
+            "bytes": 3697,
+            "receipt": "0e583085-21f5-4107-9a0e-2e24020920db.6",
+            "uses": 1,
+            "stored": 3392.699999988079,
+            "expires": 48392.69999998808,
+            "lastUsed": 3392.699999988079
+          }
+        ]
+      },
+      "meter": {
+        "limit": 32768,
+        "lanes": 2,
+        "paid": 8368,
+        "reserved": 0,
+        "available": 24400,
+        "overage": 0,
+        "freeLanes": 2,
+        "active": 0,
+        "byKey": {
+          "quay/day": 3135,
+          "ridge/day": 1536,
+          "quay/night": 3697
+        }
+      },
+      "ownership": {
+        "rows": [
+          {
+            "id": "0e583085-21f5-4107-9a0e-2e24020920db.2",
+            "key": "quay/day",
+            "profile": "feeder",
+            "state": "used",
+            "retained": true,
+            "uses": 1,
+            "firstConsumer": 2,
+            "lastConsumer": 2,
+            "paid": 3135,
+            "reading": 0,
+            "avoided": 3135
+          },
+          {
+            "id": "0e583085-21f5-4107-9a0e-2e24020920db.3",
+            "key": "ridge/day",
+            "profile": "hillside",
+            "state": "abandoned",
+            "retained": false,
+            "uses": 0,
+            "firstConsumer": null,
+            "lastConsumer": null,
+            "paid": 1536,
+            "reading": 0,
+            "avoided": 0
+          },
+          {
+            "id": "0e583085-21f5-4107-9a0e-2e24020920db.6",
+            "key": "quay/night",
+            "profile": "local",
+            "state": "used",
+            "retained": true,
+            "uses": 1,
+            "firstConsumer": 5,
+            "lastConsumer": 5,
+            "paid": 3697,
+            "reading": 0,
+            "avoided": 3697
+          }
+        ],
+        "groups": [
+          {
+            "key": "quay/day",
+            "bytes": 3135,
+            "attempts": 1,
+            "uses": 1,
+            "avoided": 3135,
+            "unconsumed": 0,
+            "latest": "0e583085-21f5-4107-9a0e-2e24020920db.2"
+          },
+          {
+            "key": "ridge/day",
+            "bytes": 1536,
+            "attempts": 1,
+            "uses": 0,
+            "avoided": 0,
+            "unconsumed": 1536,
+            "latest": "0e583085-21f5-4107-9a0e-2e24020920db.3"
+          },
+          {
+            "key": "quay/night",
+            "bytes": 3697,
+            "attempts": 1,
+            "uses": 1,
+            "avoided": 3697,
+            "unconsumed": 0,
+            "latest": "0e583085-21f5-4107-9a0e-2e24020920db.6"
+          }
+        ],
+        "totals": {
+          "observedPaid": 8368,
+          "reading": 0,
+          "available": 0,
+          "unused": 0,
+          "used": 6832,
+          "abandoned": 1536,
+          "avoided": 6832,
+          "opens": 2
+        },
+        "unknownPaid": 0,
+        "truncatedOpens": 0,
+        "retainedWithoutTrace": []
+      },
+      "breakdown": {
+        "groups": [
+          {
+            "kind": "pointer",
+            "dispatched": 2,
+            "blocked": 1,
+            "measuredDwell": 3,
+            "heldMs": 904.8000000119209,
+            "paid": 4671,
+            "opens": 1,
+            "reading": 0,
+            "reasons": {
+              "background": 1
+            },
+            "averageDwell": 301.60000000397366
+          },
+          {
+            "kind": "study",
+            "dispatched": 1,
+            "blocked": 0,
+            "measuredDwell": 0,
+            "heldMs": 0,
+            "paid": 3697,
+            "opens": 1,
+            "reading": 0,
+            "reasons": {},
+            "averageDwell": null
+          }
+        ],
+        "shortIntent": {
+          "count": 2,
+          "averageDwell": 18.150000005960464
+        },
+        "startsWithoutTransfer": 0,
+        "transfersWithoutTrigger": 0,
+        "activityOmitted": 0
+      }
+    },
+    "evidence": {
+      "alignment": {
+        "observed": 5,
+        "finished": 6,
+        "pending": 0,
+        "browserWithoutTiming": 0,
+        "incompleteStudy": 0,
+        "staleOrigin": false,
+        "findings": []
+      },
+      "browser": [
+        {
+          "id": "0e583085-21f5-4107-9a0e-2e24020920db.1",
+          "key": "quay/day",
+          "revision": "service-1.2.day",
+          "purpose": "open",
+          "profile": "feeder",
+          "url": "http://127.0.0.1:38613/api/brief/quay/day?id=0e583085-21f5-4107-9a0e-2e24020920db.1&purpose=open&profile=feeder",
+          "start": 1825,
+          "headersAt": 1926.5,
+          "firstBody": 1927.3999999761581,
+          "lastBody": 1993.1000000238419,
+          "read": 3135,
+          "chunks": 4,
+          "expected": 3135,
+          "status": 200,
+          "end": 1995.5,
+          "outcome": "complete",
+          "resource": {
+            "url": "http://127.0.0.1:38613/api/brief/quay/day?id=0e583085-21f5-4107-9a0e-2e24020920db.1&purpose=open&profile=feeder",
+            "initiator": "fetch",
+            "start": 1826.1000000238419,
+            "duration": 166.29999995231628,
+            "requestStart": 1827.199999988079,
+            "responseStart": 1919.6000000238419,
+            "responseEnd": 1992.3999999761581,
+            "encoded": 3135,
+            "decoded": 3135,
+            "transfer": 3435,
+            "protocol": "http/1.1"
+          },
+          "error": null
+        },
+        {
+          "id": "0e583085-21f5-4107-9a0e-2e24020920db.2",
+          "key": "quay/day",
+          "revision": "service-1.2.day",
+          "purpose": "warm",
+          "profile": "feeder",
+          "url": "http://127.0.0.1:38613/api/brief/quay/day?id=0e583085-21f5-4107-9a0e-2e24020920db.2&purpose=warm&profile=feeder",
+          "start": 2327.5,
+          "headersAt": 2424.899999976158,
+          "firstBody": 2436.699999988079,
+          "lastBody": 2494.800000011921,
+          "read": 3135,
+          "chunks": 4,
+          "expected": 3135,
+          "status": 200,
+          "end": 2495.699999988079,
+          "outcome": "complete",
+          "resource": {
+            "url": "http://127.0.0.1:38613/api/brief/quay/day?id=0e583085-21f5-4107-9a0e-2e24020920db.2&purpose=warm&profile=feeder",
+            "initiator": "fetch",
+            "start": 2328,
+            "duration": 165.39999997615814,
+            "requestStart": 2328.800000011921,
+            "responseStart": 2422.899999976158,
+            "responseEnd": 2493.399999976158,
+            "encoded": 3135,
+            "decoded": 3135,
+            "transfer": 3435,
+            "protocol": "http/1.1"
+          },
+          "error": null
+        },
+        {
+          "id": "0e583085-21f5-4107-9a0e-2e24020920db.3",
+          "key": "ridge/day",
+          "revision": "service-1.1.day",
+          "purpose": "warm",
+          "profile": "hillside",
+          "url": "http://127.0.0.1:38613/api/brief/ridge/day?id=0e583085-21f5-4107-9a0e-2e24020920db.3&purpose=warm&profile=hillside",
+          "start": 2926.699999988079,
+          "headersAt": 3091.199999988079,
+          "firstBody": 3091.699999988079,
+          "lastBody": 3207.899999976158,
+          "read": 1536,
+          "chunks": 3,
+          "expected": 8926,
+          "status": 200,
+          "end": 3232.899999976158,
+          "outcome": "aborted",
+          "resource": {
+            "url": "http://127.0.0.1:38613/api/brief/ridge/day?id=0e583085-21f5-4107-9a0e-2e24020920db.3&purpose=warm&profile=hillside",
+            "initiator": "fetch",
+            "start": 2927.199999988079,
+            "duration": 309.4000000357628,
+            "requestStart": 2929,
+            "responseStart": 3090.399999976158,
+            "responseEnd": 3236.600000023842,
+            "encoded": 0,
+            "decoded": 0,
+            "transfer": 300,
+            "protocol": "http/1.1"
+          },
+          "error": "signal is aborted without reason"
+        },
+        {
+          "id": "0e583085-21f5-4107-9a0e-2e24020920db.4",
+          "key": "quay/night",
+          "revision": "service-1.2.night",
+          "purpose": "open",
+          "profile": "local",
+          "url": "http://127.0.0.1:38613/api/brief/quay/night?id=0e583085-21f5-4107-9a0e-2e24020920db.4&purpose=open&profile=local",
+          "start": 3262.800000011921,
+          "headersAt": 3283.300000011921,
+          "firstBody": 3284.199999988079,
+          "lastBody": 3284.199999988079,
+          "read": 3697,
+          "chunks": 1,
+          "expected": 3697,
+          "status": 200,
+          "end": 3285.399999976158,
+          "outcome": "complete",
+          "resource": {
+            "url": "http://127.0.0.1:38613/api/brief/quay/night?id=0e583085-21f5-4107-9a0e-2e24020920db.4&purpose=open&profile=local",
+            "initiator": "fetch",
+            "start": 3263.699999988079,
+            "duration": 19.30000001192093,
+            "requestStart": 3267.800000011921,
+            "responseStart": 3280.899999976158,
+            "responseEnd": 3283,
+            "encoded": 3697,
+            "decoded": 3697,
+            "transfer": 3997,
+            "protocol": "http/1.1"
+          },
+          "error": null
+        },
+        {
+          "id": "0e583085-21f5-4107-9a0e-2e24020920db.5",
+          "key": "quay/night",
+          "revision": "service-1.2.night",
+          "purpose": "open",
+          "profile": "local",
+          "url": "http://127.0.0.1:38613/api/brief/quay/night?id=0e583085-21f5-4107-9a0e-2e24020920db.5&purpose=open&profile=local",
+          "start": 3327,
+          "headersAt": 3350.199999988079,
+          "firstBody": 3350.699999988079,
+          "lastBody": 3350.699999988079,
+          "read": 3697,
+          "chunks": 1,
+          "expected": 3697,
+          "status": 200,
+          "end": 3351.100000023842,
+          "outcome": "complete",
+          "resource": {
+            "url": "http://127.0.0.1:38613/api/brief/quay/night?id=0e583085-21f5-4107-9a0e-2e24020920db.5&purpose=open&profile=local",
+            "initiator": "fetch",
+            "start": 3327.800000011921,
+            "duration": 18.899999976158142,
+            "requestStart": 3329,
+            "responseStart": 3344.300000011921,
+            "responseEnd": 3346.699999988079,
+            "encoded": 3697,
+            "decoded": 3697,
+            "transfer": 3997,
+            "protocol": "http/1.1"
+          },
+          "error": null
+        },
+        {
+          "id": "0e583085-21f5-4107-9a0e-2e24020920db.6",
+          "key": "quay/night",
+          "revision": "service-1.2.night",
+          "purpose": "warm",
+          "profile": "local",
+          "url": "http://127.0.0.1:38613/api/brief/quay/night?id=0e583085-21f5-4107-9a0e-2e24020920db.6&purpose=warm&profile=local",
+          "start": 3361.5,
+          "headersAt": 3391.399999976158,
+          "firstBody": 3392.199999988079,
+          "lastBody": 3392.199999988079,
+          "read": 3697,
+          "chunks": 1,
+          "expected": 3697,
+          "status": 200,
+          "end": 3392.600000023842,
+          "outcome": "complete",
+          "resource": {
+            "url": "http://127.0.0.1:38613/api/brief/quay/night?id=0e583085-21f5-4107-9a0e-2e24020920db.6&purpose=warm&profile=local",
+            "initiator": "fetch",
+            "start": 3361.800000011921,
+            "duration": 15.800000011920929,
+            "requestStart": 3362.800000011921,
+            "responseStart": 3376.800000011921,
+            "responseEnd": 3377.600000023842,
+            "encoded": 3697,
+            "decoded": 3697,
+            "transfer": 3997,
+            "protocol": "http/1.1"
+          },
+          "error": null
+        }
+      ],
+      "origin": [
+        {
+          "id": "0e583085-21f5-4107-9a0e-2e24020920db.1",
+          "key": "quay/day",
+          "purpose": "open",
+          "profile": "feeder",
+          "length": 3135,
+          "start": 2742.289042,
+          "firstWrite": 2833.251844,
+          "end": 2906.075108,
+          "written": 3135,
+          "writes": 4,
+          "outcome": "finished",
+          "elapsed": 163.78606600000012
+        },
+        {
+          "id": "0e583085-21f5-4107-9a0e-2e24020920db.2",
+          "key": "quay/day",
+          "purpose": "warm",
+          "profile": "feeder",
+          "length": 3135,
+          "start": 3243.390243,
+          "firstWrite": 3334.645165,
+          "end": 3407.07533,
+          "written": 3135,
+          "writes": 4,
+          "outcome": "finished",
+          "elapsed": 163.6850870000003
+        },
+        {
+          "id": "0e583085-21f5-4107-9a0e-2e24020920db.3",
+          "key": "ridge/day",
+          "purpose": "warm",
+          "profile": "hillside",
+          "length": 8926,
+          "start": 3843.516017,
+          "firstWrite": 4004.133267,
+          "end": 4149.815039,
+          "written": 1536,
+          "writes": 3,
+          "outcome": "closed",
+          "elapsed": 306.29902200000015
+        },
+        {
+          "id": "0e583085-21f5-4107-9a0e-2e24020920db.4",
+          "key": "quay/night",
+          "purpose": "open",
+          "profile": "local",
+          "length": 3697,
+          "start": 4182.095618,
+          "firstWrite": 4194.64337,
+          "end": 4194.909584,
+          "written": 3697,
+          "writes": 1,
+          "outcome": "finished",
+          "elapsed": 12.81396599999971
+        },
+        {
+          "id": "0e583085-21f5-4107-9a0e-2e24020920db.5",
+          "key": "quay/night",
+          "purpose": "open",
+          "profile": "local",
+          "length": 3697,
+          "start": 4243.464208,
+          "firstWrite": 4257.93656,
+          "end": 4258.105369,
+          "written": 3697,
+          "writes": 1,
+          "outcome": "finished",
+          "elapsed": 14.641160999999556
+        },
+        {
+          "id": "0e583085-21f5-4107-9a0e-2e24020920db.6",
+          "key": "quay/night",
+          "purpose": "warm",
+          "profile": "local",
+          "length": 3697,
+          "start": 4277.593982,
+          "firstWrite": 4290.525954,
+          "end": 4290.938275,
+          "written": 3697,
+          "writes": 1,
+          "outcome": "finished",
+          "elapsed": 13.344293000000107
+        }
+      ],
+      "originAt": 3446.800000011921,
+      "originError": null,
+      "audit": {
+        "rows": [
+          {
+            "id": "0e583085-21f5-4107-9a0e-2e24020920db.1",
+            "key": "quay/day",
+            "purpose": "open",
+            "profile": "feeder",
+            "verdict": "matched",
+            "hints": [
+              "浏览器读取、资源时序和原站发送一致"
+            ],
+            "received": 3135,
+            "sent": 3135,
+            "network": 3435,
+            "ttfb": 92.40000003576279,
+            "readMs": 65.70000004768372,
+            "elapsed": 170.5
+          },
+          {
+            "id": "0e583085-21f5-4107-9a0e-2e24020920db.2",
+            "key": "quay/day",
+            "purpose": "warm",
+            "profile": "feeder",
+            "verdict": "matched",
+            "hints": [
+              "浏览器读取、资源时序和原站发送一致"
+            ],
+            "received": 3135,
+            "sent": 3135,
+            "network": 3435,
+            "ttfb": 94.09999996423721,
+            "readMs": 58.10000002384186,
+            "elapsed": 168.19999998807907
+          },
+          {
+            "id": "0e583085-21f5-4107-9a0e-2e24020920db.3",
+            "key": "ridge/day",
+            "purpose": "warm",
+            "profile": "hillside",
+            "verdict": "cancelled",
+            "hints": [
+              "费用按取消前读取的正文计量"
+            ],
+            "received": 1536,
+            "sent": 1536,
+            "network": 300,
+            "ttfb": 161.39999997615814,
+            "readMs": 116.19999998807907,
+            "elapsed": 306.19999998807907
+          },
+          {
+            "id": "0e583085-21f5-4107-9a0e-2e24020920db.4",
+            "key": "quay/night",
+            "purpose": "open",
+            "profile": "local",
+            "verdict": "matched",
+            "hints": [
+              "浏览器读取、资源时序和原站发送一致"
+            ],
+            "received": 3697,
+            "sent": 3697,
+            "network": 3997,
+            "ttfb": 13.099999964237213,
+            "readMs": 0,
+            "elapsed": 22.599999964237213
+          },
+          {
+            "id": "0e583085-21f5-4107-9a0e-2e24020920db.5",
+            "key": "quay/night",
+            "purpose": "open",
+            "profile": "local",
+            "verdict": "matched",
+            "hints": [
+              "浏览器读取、资源时序和原站发送一致"
+            ],
+            "received": 3697,
+            "sent": 3697,
+            "network": 3997,
+            "ttfb": 15.300000011920929,
+            "readMs": 0,
+            "elapsed": 24.100000023841858
+          },
+          {
+            "id": "0e583085-21f5-4107-9a0e-2e24020920db.6",
+            "key": "quay/night",
+            "purpose": "warm",
+            "profile": "local",
+            "verdict": "matched",
+            "hints": [
+              "浏览器读取、资源时序和原站发送一致"
+            ],
+            "received": 3697,
+            "sent": 3697,
+            "network": 3997,
+            "ttfb": 14,
+            "readMs": 0,
+            "elapsed": 31.100000023841858
+          }
+        ],
+        "byPurpose": {
+          "open": {
+            "count": 3,
+            "received": 10529,
+            "confirmed": 3,
+            "measuredNetwork": 11429,
+            "measuredTransfers": 3
+          },
+          "warm": {
+            "count": 3,
+            "received": 8368,
+            "confirmed": 2,
+            "measuredNetwork": 7732,
+            "measuredTransfers": 3
+          }
+        },
+        "verdicts": {
+          "matched": 5,
+          "cancelled": 1
+        }
+      },
+      "requestDetails": [
+        {
+          "id": "0e583085-21f5-4107-9a0e-2e24020920db.1",
+          "phases": [
+            {
+              "name": "浏览器发出前",
+              "start": 1825,
+              "end": 1827.199999988079,
+              "ms": 2.199999988079071
+            },
+            {
+              "name": "等待首部",
+              "start": 1827.199999988079,
+              "end": 1919.6000000238419,
+              "ms": 92.40000003576279
+            },
+            {
+              "name": "传送正文",
+              "start": 1919.6000000238419,
+              "end": 1992.3999999761581,
+              "ms": 72.79999995231628
+            },
+            {
+              "name": "解析及入账",
+              "start": 1992.3999999761581,
+              "end": 1995.5,
+              "ms": 3.100000023841858
+            }
+          ],
+          "wireMs": 72.82326400000011,
+          "writes": 4,
+          "reads": 4,
+          "opens": [
+            {
+              "token": 1,
+              "mode": "cold",
+              "visibleMs": 193.69999998807907,
+              "ageMs": null
+            }
+          ],
+          "coverage": 170.5
+        },
+        {
+          "id": "0e583085-21f5-4107-9a0e-2e24020920db.2",
+          "phases": [
+            {
+              "name": "浏览器发出前",
+              "start": 2327.5,
+              "end": 2328.800000011921,
+              "ms": 1.300000011920929
+            },
+            {
+              "name": "等待首部",
+              "start": 2328.800000011921,
+              "end": 2422.899999976158,
+              "ms": 94.09999996423721
+            },
+            {
+              "name": "传送正文",
+              "start": 2422.899999976158,
+              "end": 2493.399999976158,
+              "ms": 70.5
+            },
+            {
+              "name": "解析及入账",
+              "start": 2493.399999976158,
+              "end": 2495.699999988079,
+              "ms": 2.300000011920929
+            }
+          ],
+          "wireMs": 72.43016500000022,
+          "writes": 4,
+          "reads": 4,
+          "opens": [
+            {
+              "token": 2,
+              "mode": "reuse",
+              "visibleMs": 23.400000035762787,
+              "ageMs": 41.80000001192093
+            }
+          ],
+          "coverage": 168.19999998807907
+        },
+        {
+          "id": "0e583085-21f5-4107-9a0e-2e24020920db.3",
+          "phases": [
+            {
+              "name": "浏览器发出前",
+              "start": 2926.699999988079,
+              "end": 2929,
+              "ms": 2.300000011920929
+            },
+            {
+              "name": "等待首部",
+              "start": 2929,
+              "end": 3090.399999976158,
+              "ms": 161.39999997615814
+            },
+            {
+              "name": "传送正文",
+              "start": 3090.399999976158,
+              "end": 3236.600000023842,
+              "ms": 146.20000004768372
+            }
+          ],
+          "wireMs": 145.6817719999999,
+          "writes": 3,
+          "reads": 3,
+          "opens": [],
+          "coverage": 309.9000000357628
+        },
+        {
+          "id": "0e583085-21f5-4107-9a0e-2e24020920db.4",
+          "phases": [
+            {
+              "name": "浏览器发出前",
+              "start": 3262.800000011921,
+              "end": 3267.800000011921,
+              "ms": 5
+            },
+            {
+              "name": "等待首部",
+              "start": 3267.800000011921,
+              "end": 3280.899999976158,
+              "ms": 13.099999964237213
+            },
+            {
+              "name": "传送正文",
+              "start": 3280.899999976158,
+              "end": 3283,
+              "ms": 2.100000023841858
+            },
+            {
+              "name": "解析及入账",
+              "start": 3283,
+              "end": 3285.399999976158,
+              "ms": 2.399999976158142
+            }
+          ],
+          "wireMs": 0.2662140000002182,
+          "writes": 1,
+          "reads": 1,
+          "opens": [
+            {
+              "token": 3,
+              "mode": "cold",
+              "visibleMs": 47.19999998807907,
+              "ageMs": null
+            }
+          ],
+          "coverage": 22.599999964237213
+        },
+        {
+          "id": "0e583085-21f5-4107-9a0e-2e24020920db.5",
+          "phases": [
+            {
+              "name": "浏览器发出前",
+              "start": 3327,
+              "end": 3329,
+              "ms": 2
+            },
+            {
+              "name": "等待首部",
+              "start": 3329,
+              "end": 3344.300000011921,
+              "ms": 15.300000011920929
+            },
+            {
+              "name": "传送正文",
+              "start": 3344.300000011921,
+              "end": 3346.699999988079,
+              "ms": 2.399999976158142
+            },
+            {
+              "name": "解析及入账",
+              "start": 3346.699999988079,
+              "end": 3351.100000023842,
+              "ms": 4.400000035762787
+            }
+          ],
+          "wireMs": 0.16880899999978283,
+          "writes": 1,
+          "reads": 1,
+          "opens": [
+            {
+              "token": 4,
+              "mode": "cold",
+              "visibleMs": 34.19999998807907,
+              "ageMs": null
+            }
+          ],
+          "coverage": 24.100000023841858
+        },
+        {
+          "id": "0e583085-21f5-4107-9a0e-2e24020920db.6",
+          "phases": [
+            {
+              "name": "浏览器发出前",
+              "start": 3361.5,
+              "end": 3362.800000011921,
+              "ms": 1.300000011920929
+            },
+            {
+              "name": "等待首部",
+              "start": 3362.800000011921,
+              "end": 3376.800000011921,
+              "ms": 14
+            },
+            {
+              "name": "传送正文",
+              "start": 3376.800000011921,
+              "end": 3377.600000023842,
+              "ms": 0.800000011920929
+            },
+            {
+              "name": "解析及入账",
+              "start": 3377.600000023842,
+              "end": 3392.600000023842,
+              "ms": 15
+            }
+          ],
+          "wireMs": 0.41232100000070204,
+          "writes": 1,
+          "reads": 1,
+          "opens": [
+            {
+              "token": 5,
+              "mode": "reuse",
+              "visibleMs": 18.80000001192093,
+              "ageMs": 0
+            }
+          ],
+          "coverage": 31.100000023841858
+        }
+      ],
+      "simultaneous": {
+        "peak": 1,
+        "warmOnly": 505.5,
+        "openOnly": 217.19999998807907,
+        "overlapping": 0,
+        "idle": 844.9000000357628,
+        "span": 1567.6000000238419
+      },
+      "events": {
+        "omitted": 0,
+        "rows": [
+          {
+            "sequence": 1,
+            "type": "entered",
+            "label": "进入候选站",
+            "at": 563.3000000119209,
+            "detail": {
+              "key": "ridge/day",
+              "sources": [
+                "pointer"
+              ],
+              "since": 563.1999999880791,
+              "fired": false,
+              "dwell": 800
+            },
+            "repeats": 1
+          },
+          {
+            "sequence": 2,
+            "type": "departed",
+            "label": "最后一个意图离开",
+            "at": 579.6999999880791,
+            "detail": {
+              "key": "ridge/day",
+              "sources": [],
+              "since": 563.1999999880791,
+              "fired": false,
+              "dwell": 800
+            },
+            "repeats": 1
+          },
+          {
+            "sequence": 3,
+            "type": "entered",
+            "label": "进入候选站",
+            "at": 579.8999999761581,
+            "detail": {
+              "key": "quay/day",
+              "sources": [
+                "pointer"
+              ],
+              "since": 579.8999999761581,
+              "fired": false,
+              "dwell": 800
+            },
+            "repeats": 1
+          },
+          {
+            "sequence": 4,
+            "type": "departed",
+            "label": "最后一个意图离开",
+            "at": 599.6999999880791,
+            "detail": {
+              "key": "quay/day",
+              "sources": [],
+              "since": 579.8999999761581,
+              "fired": false,
+              "dwell": 800
+            },
+            "repeats": 1
+          },
+          {
+            "sequence": 5,
+            "type": "condition-change",
+            "label": "链路条件变化",
+            "at": 1456.3999999761581,
+            "detail": {
+              "profile": "feeder",
+              "hidden": false,
+              "manualBackground": true,
+              "online": true,
+              "allowsWarm": false,
+              "reason": "background",
+              "changes": 1
+            },
+            "repeats": 1
+          },
+          {
+            "sequence": 6,
+            "type": "entered",
+            "label": "进入候选站",
+            "at": 1477.8999999761581,
+            "detail": {
+              "key": "lock/day",
+              "sources": [
+                "pointer"
+              ],
+              "since": 1477.8999999761581,
+              "fired": false,
+              "dwell": 300
+            },
+            "repeats": 1
+          },
+          {
+            "sequence": 7,
+            "type": "qualified",
+            "label": "停驻达到门槛",
+            "at": 1782.8999999761581,
+            "detail": {
+              "key": "lock/day",
+              "sources": [
+                "pointer"
+              ],
+              "since": 1477.8999999761581,
+              "fired": true,
+              "dwell": 300
+            },
+            "repeats": 1
+          },
+          {
+            "sequence": 8,
+            "type": "warm-skipped",
+            "label": "预取未出发",
+            "at": 1783.300000011921,
+            "detail": {
+              "profile": "feeder",
+              "key": "lock/day",
+              "allowed": false,
+              "reason": "background",
+              "trigger": {
+                "kind": "dwell",
+                "sources": [
+                  "pointer"
+                ],
+                "heldMs": 305
+              }
+            },
+            "repeats": 1
+          },
+          {
+            "sequence": 9,
+            "type": "departed",
+            "label": "最后一个意图离开",
+            "at": 1810.300000011921,
+            "detail": {
+              "key": "lock/day",
+              "sources": [],
+              "since": 1477.8999999761581,
+              "fired": true,
+              "dwell": 300
+            },
+            "repeats": 1
+          },
+          {
+            "sequence": 10,
+            "type": "condition-change",
+            "label": "链路条件变化",
+            "at": 1820.699999988079,
+            "detail": {
+              "profile": "feeder",
+              "hidden": false,
+              "manualBackground": false,
+              "online": true,
+              "allowsWarm": true,
+              "reason": null,
+              "changes": 2
+            },
+            "repeats": 1
+          },
+          {
+            "sequence": 11,
+            "type": "open-start",
+            "label": "开始打开简报",
+            "at": 1824.6000000238419,
+            "detail": {
+              "key": "quay/day",
+              "token": 1,
+              "profile": "feeder"
+            },
+            "repeats": 1
+          },
+          {
+            "sequence": 12,
+            "type": "open-visible",
+            "label": "导航已呈现",
+            "at": 2018.300000011921,
+            "detail": {
+              "token": 1,
+              "key": "quay/day",
+              "revision": "service-1.2.day",
+              "bytes": 3135,
+              "mode": "cold",
+              "profile": "feeder",
+              "receipt": "0e583085-21f5-4107-9a0e-2e24020920db.1",
+              "ageMs": null,
+              "start": 1824.5,
+              "commit": 1997.800000011921,
+              "finish": 2018.199999988079,
+              "waitMs": 173.30000001192093,
+              "renderMs": 20.399999976158142,
+              "visibleMs": 193.69999998807907
+            },
+            "repeats": 1
+          },
+          {
+            "sequence": 13,
+            "type": "entered",
+            "label": "进入候选站",
+            "at": 2027,
+            "detail": {
+              "key": "quay/day",
+              "sources": [
+                "pointer"
+              ],
+              "since": 2027,
+              "fired": false,
+              "dwell": 300
+            },
+            "repeats": 1
+          },
+          {
+            "sequence": 14,
+            "type": "qualified",
+            "label": "停驻达到门槛",
+            "at": 2327.199999988079,
+            "detail": {
+              "key": "quay/day",
+              "sources": [
+                "pointer"
+              ],
+              "since": 2027,
+              "fired": true,
+              "dwell": 300
+            },
+            "repeats": 1
+          },
+          {
+            "sequence": 15,
+            "type": "warm-start",
+            "label": "预取发车",
+            "at": 2328.199999988079,
+            "detail": {
+              "key": "quay/day",
+              "receipt": "0e583085-21f5-4107-9a0e-2e24020920db.2",
+              "profile": "feeder",
+              "trigger": {
+                "kind": "dwell",
+                "sources": [
+                  "pointer"
+                ],
+                "heldMs": 300.19999998807907
+              }
+            },
+            "repeats": 1
+          },
+          {
+            "sequence": 16,
+            "type": "warm-length",
+            "label": "响应首部长度确认",
+            "at": 2425.399999976158,
+            "detail": {
+              "key": "quay/day",
+              "ticket": 1,
+              "trusted": true,
+              "declared": 3135,
+              "estimate": 3135,
+              "released": 0,
+              "grown": 0,
+              "payable": true,
+              "available": 29633
+            },
+            "repeats": 1
+          },
+          {
+            "sequence": 17,
+            "type": "warm-progress",
+            "label": "接收预取正文",
+            "at": 2494.899999976158,
+            "detail": {
+              "key": "quay/day",
+              "bytes": 3135,
+              "ticket": 1
+            },
+            "repeats": 4
+          },
+          {
+            "sequence": 18,
+            "type": "warm-ready",
+            "label": "简报进入保留库",
+            "at": 2496.100000023842,
+            "detail": {
+              "key": "quay/day",
+              "receipt": "0e583085-21f5-4107-9a0e-2e24020920db.2",
+              "bytes": 3135
+            },
+            "repeats": 1
+          },
+          {
+            "sequence": 19,
+            "type": "warm-settled",
+            "label": "结算正文费用",
+            "at": 2496.199999988079,
+            "detail": {
+              "key": "quay/day",
+              "paid": 3135,
+              "released": 0
+            },
+            "repeats": 1
+          },
+          {
+            "sequence": 20,
+            "type": "departed",
+            "label": "最后一个意图离开",
+            "at": 2531,
+            "detail": {
+              "key": "quay/day",
+              "sources": [],
+              "since": 2027,
+              "fired": true,
+              "dwell": 300
+            },
+            "repeats": 1
+          },
+          {
+            "sequence": 21,
+            "type": "open-start",
+            "label": "开始打开简报",
+            "at": 2537.699999988079,
+            "detail": {
+              "key": "quay/day",
+              "token": 2,
+              "profile": "feeder"
+            },
+            "repeats": 1
+          },
+          {
+            "sequence": 22,
+            "type": "open-visible",
+            "label": "导航已呈现",
+            "at": 2561.199999988079,
+            "detail": {
+              "token": 2,
+              "key": "quay/day",
+              "revision": "service-1.2.day",
+              "bytes": 3135,
+              "mode": "reuse",
+              "profile": "feeder",
+              "receipt": "0e583085-21f5-4107-9a0e-2e24020920db.2",
+              "ageMs": 41.80000001192093,
+              "start": 2537.699999988079,
+              "commit": 2538.5,
+              "finish": 2561.100000023842,
+              "waitMs": 0.800000011920929,
+              "renderMs": 22.600000023841858,
+              "visibleMs": 23.400000035762787
+            },
+            "repeats": 1
+          },
+          {
+            "sequence": 23,
+            "type": "condition-change",
+            "label": "链路条件变化",
+            "at": 2599.5,
+            "detail": {
+              "profile": "hillside",
+              "hidden": false,
+              "manualBackground": false,
+              "online": true,
+              "allowsWarm": true,
+              "reason": null,
+              "changes": 3
+            },
+            "repeats": 1
+          },
+          {
+            "sequence": 24,
+            "type": "entered",
+            "label": "进入候选站",
+            "at": 2627.100000023842,
+            "detail": {
+              "key": "ridge/day",
+              "sources": [
+                "pointer"
+              ],
+              "since": 2627,
+              "fired": false,
+              "dwell": 300
+            },
+            "repeats": 1
+          },
+          {
+            "sequence": 25,
+            "type": "qualified",
+            "label": "停驻达到门槛",
+            "at": 2926.5,
+            "detail": {
+              "key": "ridge/day",
+              "sources": [
+                "pointer"
+              ],
+              "since": 2627,
+              "fired": true,
+              "dwell": 300
+            },
+            "repeats": 1
+          },
+          {
+            "sequence": 26,
+            "type": "warm-start",
+            "label": "预取发车",
+            "at": 2927.300000011921,
+            "detail": {
+              "key": "ridge/day",
+              "receipt": "0e583085-21f5-4107-9a0e-2e24020920db.3",
+              "profile": "hillside",
+              "trigger": {
+                "kind": "dwell",
+                "sources": [
+                  "pointer"
+                ],
+                "heldMs": 299.60000002384186
+              }
+            },
+            "repeats": 1
+          },
+          {
+            "sequence": 27,
+            "type": "warm-length",
+            "label": "响应首部长度确认",
+            "at": 3091.300000011921,
+            "detail": {
+              "key": "ridge/day",
+              "ticket": 2,
+              "trusted": true,
+              "declared": 8926,
+              "estimate": 8926,
+              "released": 0,
+              "grown": 0,
+              "payable": true,
+              "available": 20707
+            },
+            "repeats": 1
+          },
+          {
+            "sequence": 28,
+            "type": "warm-progress",
+            "label": "接收预取正文",
+            "at": 3146.100000023842,
+            "detail": {
+              "key": "ridge/day",
+              "bytes": 1024,
+              "ticket": 2
+            },
+            "repeats": 2
+          },
+          {
+            "sequence": 29,
+            "type": "departed",
+            "label": "最后一个意图离开",
+            "at": 3185.199999988079,
+            "detail": {
+              "key": "ridge/day",
+              "sources": [],
+              "since": 2627,
+              "fired": true,
+              "dwell": 300
+            },
+            "repeats": 1
+          },
+          {
+            "sequence": 30,
+            "type": "condition-change",
+            "label": "链路条件变化",
+            "at": 3195.600000023842,
+            "detail": {
+              "profile": "local",
+              "hidden": false,
+              "manualBackground": false,
+              "online": true,
+              "allowsWarm": true,
+              "reason": null,
+              "changes": 4
+            },
+            "repeats": 1
+          },
+          {
+            "sequence": 31,
+            "type": "condition-change",
+            "label": "链路条件变化",
+            "at": 3207.300000011921,
+            "detail": {
+              "profile": "local",
+              "hidden": false,
+              "manualBackground": true,
+              "online": true,
+              "allowsWarm": false,
+              "reason": "background",
+              "changes": 5
+            },
+            "repeats": 1
+          },
+          {
+            "sequence": 32,
+            "type": "warm-progress",
+            "label": "接收预取正文",
+            "at": 3208,
+            "detail": {
+              "key": "ridge/day",
+              "bytes": 1536,
+              "ticket": 2
+            },
+            "repeats": 1
+          },
+          {
+            "sequence": 33,
+            "type": "warm-stop",
+            "label": "请求终止预取",
+            "at": 3231.899999976158,
+            "detail": {
+              "key": "ridge/day",
+              "receipt": "0e583085-21f5-4107-9a0e-2e24020920db.3"
+            },
+            "repeats": 1
+          },
+          {
+            "sequence": 34,
+            "type": "warm-lost",
+            "label": "预取未交付",
+            "at": 3232.899999976158,
+            "detail": {
+              "key": "ridge/day",
+              "receipt": "0e583085-21f5-4107-9a0e-2e24020920db.3",
+              "reason": "signal is aborted without reason"
+            },
+            "repeats": 1
+          },
+          {
+            "sequence": 35,
+            "type": "warm-settled",
+            "label": "结算正文费用",
+            "at": 3232.899999976158,
+            "detail": {
+              "key": "ridge/day",
+              "paid": 1536,
+              "released": 7390
+            },
+            "repeats": 1
+          },
+          {
+            "sequence": 36,
+            "type": "condition-change",
+            "label": "链路条件变化",
+            "at": 3243.5,
+            "detail": {
+              "profile": "local",
+              "hidden": false,
+              "manualBackground": false,
+              "online": true,
+              "allowsWarm": true,
+              "reason": null,
+              "changes": 6
+            },
+            "repeats": 1
+          },
+          {
+            "sequence": 37,
+            "type": "open-start",
+            "label": "开始打开简报",
+            "at": 3262.699999988079,
+            "detail": {
+              "key": "quay/night",
+              "token": 3,
+              "profile": "local"
+            },
+            "repeats": 1
+          },
+          {
+            "sequence": 38,
+            "type": "open-visible",
+            "label": "导航已呈现",
+            "at": 3309.899999976158,
+            "detail": {
+              "token": 3,
+              "key": "quay/night",
+              "revision": "service-1.2.night",
+              "bytes": 3697,
+              "mode": "cold",
+              "profile": "local",
+              "receipt": "0e583085-21f5-4107-9a0e-2e24020920db.4",
+              "ageMs": null,
+              "start": 3262.699999988079,
+              "commit": 3286.899999976158,
+              "finish": 3309.899999976158,
+              "waitMs": 24.19999998807907,
+              "renderMs": 23,
+              "visibleMs": 47.19999998807907
+            },
+            "repeats": 1
+          },
+          {
+            "sequence": 39,
+            "type": "open-start",
+            "label": "开始打开简报",
+            "at": 3326.899999976158,
+            "detail": {
+              "key": "quay/night",
+              "token": 4,
+              "profile": "local"
+            },
+            "repeats": 1
+          },
+          {
+            "sequence": 40,
+            "type": "open-visible",
+            "label": "导航已呈现",
+            "at": 3361.100000023842,
+            "detail": {
+              "token": 4,
+              "key": "quay/night",
+              "revision": "service-1.2.night",
+              "bytes": 3697,
+              "mode": "cold",
+              "profile": "local",
+              "receipt": "0e583085-21f5-4107-9a0e-2e24020920db.5",
+              "ageMs": null,
+              "start": 3326.800000011921,
+              "commit": 3351.899999976158,
+              "finish": 3361,
+              "waitMs": 25.099999964237213,
+              "renderMs": 9.100000023841858,
+              "visibleMs": 34.19999998807907
+            },
+            "repeats": 1
+          },
+          {
+            "sequence": 41,
+            "type": "warm-start",
+            "label": "预取发车",
+            "at": 3362,
+            "detail": {
+              "key": "quay/night",
+              "receipt": "0e583085-21f5-4107-9a0e-2e24020920db.6",
+              "profile": "local",
+              "trigger": {
+                "kind": "study"
+              }
+            },
+            "repeats": 1
+          },
+          {
+            "sequence": 42,
+            "type": "warm-length",
+            "label": "响应首部长度确认",
+            "at": 3391.5,
+            "detail": {
+              "key": "quay/night",
+              "ticket": 3,
+              "trusted": true,
+              "declared": 3697,
+              "estimate": 3697,
+              "released": 0,
+              "grown": 0,
+              "payable": true,
+              "available": 24400
+            },
+            "repeats": 1
+          },
+          {
+            "sequence": 43,
+            "type": "warm-progress",
+            "label": "接收预取正文",
+            "at": 3392.300000011921,
+            "detail": {
+              "key": "quay/night",
+              "bytes": 3697,
+              "ticket": 3
+            },
+            "repeats": 1
+          },
+          {
+            "sequence": 44,
+            "type": "warm-ready",
+            "label": "简报进入保留库",
+            "at": 3392.699999988079,
+            "detail": {
+              "key": "quay/night",
+              "receipt": "0e583085-21f5-4107-9a0e-2e24020920db.6",
+              "bytes": 3697
+            },
+            "repeats": 1
+          },
+          {
+            "sequence": 45,
+            "type": "warm-settled",
+            "label": "结算正文费用",
+            "at": 3392.699999988079,
+            "detail": {
+              "key": "quay/night",
+              "paid": 3697,
+              "released": 0
+            },
+            "repeats": 1
+          },
+          {
+            "sequence": 46,
+            "type": "open-start",
+            "label": "开始打开简报",
+            "at": 3392.699999988079,
+            "detail": {
+              "key": "quay/night",
+              "token": 5,
+              "profile": "local"
+            },
+            "repeats": 1
+          },
+          {
+            "sequence": 47,
+            "type": "open-visible",
+            "label": "导航已呈现",
+            "at": 3411.5,
+            "detail": {
+              "token": 5,
+              "key": "quay/night",
+              "revision": "service-1.2.night",
+              "bytes": 3697,
+              "mode": "reuse",
+              "profile": "local",
+              "receipt": "0e583085-21f5-4107-9a0e-2e24020920db.6",
+              "ageMs": 0,
+              "start": 3392.699999988079,
+              "commit": 3393.5,
+              "finish": 3411.5,
+              "waitMs": 0.800000011920929,
+              "renderMs": 18,
+              "visibleMs": 18.80000001192093
+            },
+            "repeats": 1
+          }
+        ]
+      }
+    }
+  }
+}

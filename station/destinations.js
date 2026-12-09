@@ -71,6 +71,11 @@ export class DestinationList {
     this.#handlers.redraw();
   }
 
+  allSelections() {
+    return this.#directory.list(this.#district).map(station =>
+      this.#directory.select(station.id, this.#edition));
+  }
+
   selected() {
     return this.#directory.select(this.#selected, this.#edition);
   }

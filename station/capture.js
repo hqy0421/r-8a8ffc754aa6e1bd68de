@@ -40,6 +40,7 @@ export function assembleCapture(state, host = window, page = document) {
     },
     results: {
       study: state.study,
+      round: state.round,
       navigation: state.navigation,
       passages: state.passages,
       shelf: state.shelf,
